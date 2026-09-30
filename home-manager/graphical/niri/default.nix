@@ -207,6 +207,8 @@ in {
 
           Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
           Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+          Mod+WheelScrollRight                { focus-column-right; }
+          Mod+WheelScrollLeft                 { focus-column-left; }
 
           Mod+R       { switch-preset-column-width; }
           Mod+F       { maximize-column; }
