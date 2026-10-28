@@ -41,7 +41,7 @@
 
   home.sessionVariables = {
     TERMINAL = "ghostty";
-    PAGER = "less";
+    PAGER = "moor";
 
     # ~/ Clean-up:
     # See https://github.com/b3nj5m1n/xdg-ninja for configuration of lots of programs
@@ -55,15 +55,6 @@
 
     # When set to 1, `z` will print the matched directory before navigating to it.
     _ZO_ECHO = 1;
-
-    # `less` with colors
-    # Taken from https://wiki.archlinux.org/title/Color_output_in_console#Environment_variables
-    LESS = "-R --use-color -Dd+r\\$Du+b\$";
-
-    # `man` with colors
-    # Taken from https://github.com/sharkdp/bat#man
-    MANPAGER = "sh -c 'col -bx | bat -l man -p'";
-    MANROFFOPT = "-c";
   };
 
   home.shellAliases = {

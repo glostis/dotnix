@@ -57,7 +57,7 @@ in {
     };
 
     Service = {
-      ExecStart = "${pkgs.kanata}/bin/kanata --no-wait -c %h/dotnix/keyboard/%i.kbd";
+      ExecStart = "${pkgs.kanata}/bin/kanata --no-wait -c %h/code-perso/kanata-config-aekeynox/kanata.kbd";
     };
   };
 

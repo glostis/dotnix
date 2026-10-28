@@ -28,13 +28,13 @@
     imagemagick # Image manipulation commands
     jq # JSON parser
     gron # Make JSON greppable!
+    jless # less for JSON
+    moor # pager alternative to less
     sd # Intuitive find & replace CLI (sed alternative)
-    # neofetch # System information
     tree # Recursive directory listing
     zip # Archiving
     unzip # Unarchiving
     wget # File download
-    # python310
     fixjson # JSON formatter
     entr # run arbitrary commands when files change
     bc # Command-line calculations
@@ -48,7 +48,7 @@
           "test_parse_specifier_for_metadata"
         ];
     }))
-    uv # Python package manager
+    # uv # Python package manager
     parallel # Runs commands in parallel
     usbutils # Provides `lsusb` to show connected USB devices
     gpsbabel # GPS file format swiss-knife
