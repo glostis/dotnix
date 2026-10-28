@@ -27,7 +27,6 @@ in {
     extensions = with firefox-addons; [
       ublock-origin
       darkreader
-      tree-style-tab
       vimium
       french-dictionary
       youtube-no-translation

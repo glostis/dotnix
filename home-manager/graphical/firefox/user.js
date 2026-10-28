@@ -1,4 +1,3 @@
-// user_pref("permissions.default.desktop-notification", 2);
 user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("browser.aboutConfig.showWarning", false);
 user_pref("browser.compactmode.show", true);
@@ -18,6 +17,8 @@ user_pref("intl.accept_languages", "fr-fr,en-us,en");
 user_pref("permissions.default.geo", 2);
 user_pref("permissions.default.xr", 2);
 user_pref("services.sync.declinedEngines", "passwords,creditcards,addresses");
+user_pref("services.sync.engine.passwords", false);
+user_pref("sidebar.verticalTabs", true);
 user_pref("signon.rememberSignons", false);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("widget.content.allow-gtk-dark-theme", true);

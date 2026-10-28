@@ -4,61 +4,24 @@ This repo https://github.com/Timvde/UserChrome-Tweaks contains nice snippets.
 https://github.com/MrOtherGuy/firefox-csshacks also.
 */
 
-/*
- * Hide the tab bar (I use the sidebar provided by the Tree Style Tab
- * extension instead)
- */
-#TabsToolbar {
-  visibility: collapse;
-}
-
 /* Remove the "This time search with:" button */
 #urlbar-searchmode-switcher { display: none !important; }
 
 /*
- * Hide certain elements of the sidebar (for Tree Style Tab)
- * and move its header to the bottom
+ * Style the sidebar containing the vertical tabs
  */
-#sidebar-box {
-  flex-direction: column-reverse !important;
-  max-width: none !important;
-  min-width: 0px !important;
-}
 
-:root {
-    --thin-tab-width: 50px;
-    --wide-tab-width: 300px;
-}
+/* Remove the settings button at the bottom of the sidebar */
+.buttons-wrapper { display: none !important; }
 
-@media (max-width: 1300px) {
-    /* Hide splitter, when using Tree Style Tab. */
-    #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] + #sidebar-splitter {
-        display: none !important;
-    }
-
-    /* Shrink sidebar until hovered, when using Tree Style Tab. */
-    #sidebar-box:not([sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]) {
-        min-width: var(--wide-tab-width) !important;
-        max-width: none !important;
-    }
-    #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
-        position: relative !important;
-        transition: all 200ms !important;
-        min-width: var(--thin-tab-width) !important;
-        max-width: var(--thin-tab-width) !important;
-        z-index: calc(var(--browser-area-z-index-tabbox, 10000) + 1) !important;
-    }
-    #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"]:hover {
-        transition: all 200ms !important;
-        min-width: var(--wide-tab-width) !important;
-        max-width: var(--wide-tab-width) !important;
-        margin-right: calc((var(--wide-tab-width) - var(--thin-tab-width)) * -1) !important;
-    }
-}
-
-#sidebar-title,
-#sidebar-close {
-  visibility: collapse;
+/* Make vertical tabs a bit more compact */
+#tabbrowser-tabs[orient="vertical"] {
+    /* --tab-margin-inline-inner: 5px !important; */
+    /* --tab-min-height: 30px !important; */
+    /* --tab-block-margin: 0px !important; */
+    /* --tab-margin-block: 0px !important; */
+    --tab-padding-block-end: 0px !important;
+    --tab-padding-block-start: 0px !important;
 }
 
 /*
@@ -70,22 +33,13 @@ https://github.com/MrOtherGuy/firefox-csshacks also.
   display: none !important;
 }
 
-/* Move statuspanel to top and customize its style */
+/* Customize statuspanel style */
 /* In order to remove the delay to display the statuspanel on hover, */
 /* set `browser.overlink-delay`to 0 in Firefox's about:config */
 /* cf https://superuser.com/a/431278 */
 statuspanel[type=overLink], statuspanel[inactive][previoustype=overLink]
 {
     -moz-transition: none !important;
-}
-
-#statuspanel
-{
-  padding-top: 0 !important;
-  top: 0 !important;
-  inset-inline: auto !important;
-  font-size: 16px !important;
-  bottom: auto !important;
 }
 
 #statuspanel-inner
