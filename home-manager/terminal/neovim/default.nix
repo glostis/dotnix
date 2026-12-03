@@ -147,7 +147,7 @@
       minuet-ai-nvim
     ];
     extraPackages = with pkgs; [
-      basedpyright
+      ty
       bash-language-server
       ruff
       black

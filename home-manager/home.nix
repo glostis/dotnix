@@ -42,6 +42,7 @@
   home.sessionVariables = {
     TERMINAL = "ghostty";
     PAGER = "moor";
+    MOOR = "--terminal-fg"; # see `man moor`
 
     # ~/ Clean-up:
     # See https://github.com/b3nj5m1n/xdg-ninja for configuration of lots of programs

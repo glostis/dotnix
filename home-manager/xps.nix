@@ -16,6 +16,7 @@ in {
     _1password-gui
     # slack-wayland-with-desktop
     dive
+    claude-code
   ];
 
   programs.awscli.enable = true;

@@ -336,7 +336,48 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("grn", vim.lsp.buf.rename, "ReName")
     map("gra", vim.lsp.buf.code_action, "Execute Code Action", { "n", "x" })
 
-    map("<leader>d", require("telescope.builtin").lsp_definitions, "Goto Definition")
+    -- Goto definition, redirecting Cython stubs (.pyi) to their sibling implementation (.pyx), which LSPs can't resolve
+    map("<leader>d", function()
+      local name = vim.fn.expand("<cword>")
+      vim.lsp.buf.definition({
+        on_list = function(list)
+          local items = {}
+          for _, item in ipairs(list.items) do
+            local pyx = item.filename:gsub("%.pyi$", ".pyx")
+            if pyx ~= item.filename and vim.uv.fs_stat(pyx) then
+              for lnum, line in ipairs(vim.fn.readfile(pyx)) do
+                if
+                  line:match("^%s*def%s+" .. name .. "%f[%W]")
+                  or line:match("^%s*c?p?def%s+.-%f[%w_]" .. name .. "%s*%(")
+                  or line:match("^%s*class%s+" .. name .. "%f[%W]")
+                then
+                  item = { filename = pyx, lnum = lnum, col = 1, text = line }
+                  break
+                end
+              end
+            end
+            table.insert(items, item)
+          end
+
+          if #items == 1 then
+            vim.cmd("edit " .. vim.fn.fnameescape(items[1].filename))
+            vim.api.nvim_win_set_cursor(0, { items[1].lnum, math.max(items[1].col - 1, 0) })
+          else
+            require("telescope.pickers")
+              .new({}, {
+                prompt_title = "LSP Definitions",
+                finder = require("telescope.finders").new_table({
+                  results = items,
+                  entry_maker = require("telescope.make_entry").gen_from_quickfix({}),
+                }),
+                previewer = require("telescope.config").values.qflist_previewer({}),
+                sorter = require("telescope.config").values.generic_sorter({}),
+              })
+              :find()
+          end
+        end,
+      })
+    end, "Goto Definition (.pyi -> .pyx)")
     map("<leader>r", require("telescope.builtin").lsp_references, "Goto Reference(s)")
     map("<leader>i", require("telescope.builtin").lsp_incoming_calls, "Incoming calls")
     map("<leader>s", "<cmd>AerialToggle!<CR>", "Open Aerial symbols outline")
@@ -406,26 +447,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-vim.lsp.config("basedpyright", {
-  settings = {
-    basedpyright = {
-      analysis = {
-        diagnosticSeverityOverrides = {
-          reportAny = false,
-          reportMissingTypeStubs = false,
-          reportUnknownParameterType = false,
-          reportUnknownVariableType = false,
-          reportUnknownArgumentType = false,
-          reportUnknownMemberType = false,
-          reportUnusedCallResult = false,
-          reportImplicitStringConcatenation = false,
-          reportUnannotatedClassAttribute = false,
-        },
-      },
-    },
-  },
-})
-vim.lsp.enable("basedpyright")
+vim.lsp.enable("ty")
 vim.lsp.enable("ruff")
 vim.lsp.enable("bashls")
 vim.lsp.enable("docker_language_server")
